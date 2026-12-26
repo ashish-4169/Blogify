@@ -1,5 +1,6 @@
 const {createHmac,randomBytes}=require("crypto");
 const {Schema,model}=require("mongoose");
+const { createTokenForUser } = require("../services/authentication");
 
 const userSchema = new Schema({
     fullName:{
@@ -48,7 +49,7 @@ userSchema.pre("save",function(){
 
 
 //virtual function
-userSchema.static("matchPassword",async function(email,password){
+userSchema.static("matchPasswordAndGenerateToken",async function(email,password){
     const user=await this.findOne({email});
     if(!user) throw new Error("User Not Found");
 
@@ -60,7 +61,8 @@ userSchema.static("matchPassword",async function(email,password){
 
     if(userProvidedhash!==hashedPassword) throw new Error("Incorrect password");
 
-    return user;
+    const token=createTokenForUser(user);
+    return token;
 
 })
 

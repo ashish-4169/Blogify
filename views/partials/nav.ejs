@@ -16,12 +16,12 @@
 
     <ul class="navbar-nav">
 
-      <li class="nav-item active">
-        <a class="nav-link" href="#">Add Blog</a>
-      </li>
+      <% if (locals.user) { %>
+        <li class="nav-item active">
+            <a class="nav-link" href="#">Add Blog</a>
+        </li>
 
-
-      <li class="nav-item dropdown">
+        <li class="nav-item dropdown">
 
         <a class="nav-link dropdown-toggle" href="#"
           id="navbarDropdownMenuLink"
@@ -35,12 +35,30 @@
         <ul class="dropdown-menu"
           aria-labelledby="navbarDropdownMenuLink">
 
-          <li><a class="dropdown-item" href="#">Logout</a></li>
+          <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
 
         </ul>
 
       </li>
+      <% } else {%>
+            <li class="nav-item active">
+                <a class="nav-link" href="/user/signup">Create Account</a>
+            </li>
+
+            <li class="nav-item active">
+                <a class="nav-link" href="/user/signin">Signin</a>
+            </li>
+        <% } %>
+ 
 
     </ul>
   </div>
 </nav>
+
+<% if (locals.error) { %>
+    <div class="container mt-4">
+        <div class="alert alert-danger" role="alert">
+            <%= locals.error %>
+        </div>
+    </div>
+<% } %>
