@@ -10,7 +10,7 @@ const blogRoute=require("./routes/blog");
 
 
 const app=express();
-const PORT=8000;
+const PORT=process.env.PORT || 8000;
 
 //mongo db connection
 
